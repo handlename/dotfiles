@@ -46,6 +46,7 @@ with lib;
     ./modules/yazi
     ./modules/zellij
     ./modules/zed
+    ./modules/zsh
   ];
 
   # The home.packages option allows you to install Nix packages into your
