@@ -99,6 +99,7 @@
       "google-chrome"
       "google-japanese-ime"
       "hammerspoon"
+      "herdr-app"
       "jordanbaird-ice"
       "karabiner-elements"
       "obsidian"

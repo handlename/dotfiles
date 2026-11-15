@@ -33,6 +33,7 @@ with lib;
     ./modules/helix
     ./modules/jujutsu
     ./modules/hammerspoon
+    ./modules/herdr-core
     ./modules/hunk
     ./modules/karabiner-elements
     ./modules/lazygit

@@ -153,6 +153,7 @@ local presets = {
     ["main_only"] = {
         { app = "1Password",   screen = SCREEN_MAIN, position = POS_CENTER, size = { unit = UNIT_PX, w = 1200, h = 1000 } },
         { app = "Claude",      screen = SCREEN_MAIN, position = POS_CENTER, size = { unit = UNIT_RATIO, w = 0.8, h = 0.8 } },
+        { app = "Herdr",       screen = SCREEN_MAIN, position = POS_LEFT  , size = { unit = UNIT_RATIO, w = 2 / 3 } },
         { app = "Obsidian",    screen = SCREEN_MAIN, position = POS_RIGHT,  size = { unit = UNIT_RATIO, w = 1 } },
         { app = "Slack",       screen = SCREEN_MAIN, position = POS_CENTER, size = { unit = UNIT_PX, w = 1400, h = 1000 }, subWindows = { width = 600 } },
         { app = "Toggl Track", screen = SCREEN_MAIN, position = POS_CENTER, size = { unit = UNIT_PX, w = 300, h = 600 } },
@@ -162,6 +163,7 @@ local presets = {
     ["main_sub_horizontal"] = {
         { app = "1Password",   screen = SCREEN_MAIN, position = POS_CENTER, size = { unit = UNIT_PX, w = 1200, h = 1000 } },
         { app = "Claude",      screen = SCREEN_MAIN, position = POS_CENTER, size = { unit = UNIT_RATIO, w = 0.9, h = 0.9 } },
+        { app = "Herdr",       screen = SCREEN_MAIN, position = POS_LEFT,   size = { unit = UNIT_RATIO, w = 1 / 3 } },
         { app = "Obsidian",    screen = SCREEN_MAIN, position = POS_RIGHT,  size = { unit = UNIT_RATIO, w = 2 / 3 } },
         { app = "Slack",       screen = SCREEN_SUB,  position = POS_CENTER, size = { unit = UNIT_PX, w = 1580, h = 950 }, subWindows = { width = 600 } },
         { app = "Toggl Track", screen = SCREEN_MAIN, position = POS_CENTER, size = { unit = UNIT_PX, w = 300, h = 600 } },
@@ -171,6 +173,7 @@ local presets = {
     ["main_sub_vertical"] = {
         { app = "1Password",   screen = SCREEN_SUB,  position = POS_CENTER, size = { unit = UNIT_PX, w = 1200, h = 1000 } },
         { app = "Claude",      screen = SCREEN_MAIN, position = POS_CENTER, size = { unit = UNIT_RATIO, w = 0.9, h = 0.9 } },
+        { app = "Herdr",       screen = SCREEN_MAIN, position = POS_LEFT,   size = { unit = UNIT_RATIO, w = 2 / 3 } },
         { app = "Obsidian",    screen = SCREEN_SUB,  position = POS_RIGHT,  size = { unit = UNIT_RATIO, w = 1 } },
         { app = "Slack",       screen = SCREEN_SUB,  position = POS_CENTER, size = { unit = UNIT_RATIO, w = 0.8, h = 0.8 }, subWindows = { width = 600 } },
         { app = "Toggl Track", screen = SCREEN_SUB,  position = POS_CENTER, size = { unit = UNIT_PX, w = 300, h = 600 } },

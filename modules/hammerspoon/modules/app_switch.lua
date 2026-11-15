@@ -4,6 +4,7 @@ local apps = {
 
     { key = "H", id = "dev.zed.Zed" },
     -- { key = "T", id = "org.alacritty" },
+    { key = "T", id = "dev.herdr.app" },
     { key = "N", id = "app.zen-browser.zen" },
 
     { key = "M", id = "com.anthropic.claudefordesktop" },
