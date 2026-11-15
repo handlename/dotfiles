@@ -24,7 +24,7 @@
     light = "GitHub Light";
     mode = "dark";
   };
-  ui_font_size = 12;
+  ui_font_size = 14;
   use_system_window_tabs = true; # for open projects in single window
 
   # editor
@@ -71,6 +71,14 @@
   };
   which_key = {
     enabled = true;
+  };
+
+  # git
+
+  git = {
+    "auto_fetch" = {
+      "enabled" = true;
+    };
   };
 
   # terminal
