@@ -33,6 +33,9 @@ in
         XDG_DATA_HOME = "${config.xdg.dataHome}";
         XDG_STATE_HOME = "${config.xdg.stateHome}";
 
+        # https://developer.hashicorp.com/terraform/cli/config/environment-variables#tf_plugin_cache_dir
+        TF_PLUGIN_CACHE_DIR = "${config.home.homeDirectory}/.terraform.d/plugin-cache";
+
         ZELLIJ_LAYOUT_DIR = "${config.xdg.configHome}/zellij/layouts";
         ZELLIJ_LAYOUT_ROOT = "${config.home.homeDirectory}";
       };
