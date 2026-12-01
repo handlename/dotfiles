@@ -87,10 +87,15 @@ let
       }
     ];
   };
+
+  karabinerJson = pkgs.writeText "karabiner.json" (builtins.toJSON karabinerConfig);
 in
 {
-  xdg.configFile."karabiner/karabiner.json" = {
-    text = builtins.toJSON karabinerConfig;
-    force = true;
-  };
+  # Karabiner-Elements refuses a read-only karabiner.json (nix store symlink), so install a writable copy.
+  home.activation.karabinerConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    target="${config.xdg.configHome}/karabiner/karabiner.json"
+    run mkdir -p "$(dirname "$target")"
+    run rm -f "$target"
+    run install -m 600 ${karabinerJson} "$target"
+  '';
 }
