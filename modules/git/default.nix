@@ -132,28 +132,35 @@ in
     ];
 
     includes =
-      if pkgs.stdenv.isDarwin then
-        [
-          {
-            contents = {
-              user = {
-                signingkey = signingKey;
+      (
+        if pkgs.stdenv.isDarwin then
+          [
+            {
+              contents = {
+                user = {
+                  signingkey = signingKey;
+                };
+                gpg = {
+                  format = "ssh";
+                };
+                gpg."ssh" = {
+                  program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";
+                  allowedSignersFile = "${config.xdg.configHome}/git/allowed_signers";
+                };
+                commit = {
+                  gpgsign = "true";
+                };
               };
-              gpg = {
-                format = "ssh";
-              };
-              gpg."ssh" = {
-                program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";
-                allowedSignersFile = "${config.xdg.configHome}/git/allowed_signers";
-              };
-              commit = {
-                gpgsign = "true";
-              };
-            };
-          }
-        ]
-      else
-        [ ];
+            }
+          ]
+        else
+          [ ]
+      )
+      # Machine-local settings, e.g. agent signing (see README.md). Git skips it when absent.
+      # Must come after the 1Password include: git lets later settings win.
+      ++ [
+        { path = "${config.xdg.configHome}/git/config.local"; }
+      ];
 
   };
 

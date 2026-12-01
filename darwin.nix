@@ -103,6 +103,7 @@
       "jordanbaird-ice"
       "karabiner-elements"
       "obsidian"
+      "secretive"
       "session-manager-plugin"
       "shottr"
       "slack"

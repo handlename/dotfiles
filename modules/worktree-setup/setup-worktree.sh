@@ -3,13 +3,15 @@
 # setup-worktree.sh
 #
 # Sets up a newly created linked git worktree. Intended to be invoked from a
-# `post-checkout` hook, but safe to run manually from any directory. Two
+# `post-checkout` hook, but safe to run manually from any directory. Three
 # phases run in order:
 #
 #   1. Copy — copies untracked files declared in the main worktree's
 #      `.worktreeinclude` into the current linked worktree.
 #   2. Run  — executes setup scripts declared in the main worktree
 #      (`.worktreesetup`), but only when the repository is trusted.
+#   3. Sign — for worktrees under an agent directory, includes the agent
+#      signing config as per-worktree config.
 #
 # Declarations are read from the main worktree root:
 #   - `.worktreeinclude`       — team-shared copy list (usually tracked)
@@ -168,6 +170,35 @@ run_setup_scripts() {
     done
 }
 
+# Make worktrees created under an agent directory sign with the agent key.
+# `includeIf "gitdir:..."` cannot do this because a linked worktree's git dir
+# lives inside the main repository, so the include is added as per-worktree
+# config instead. Directories are listed one per line in
+# ${XDG_CONFIG_HOME:-$HOME/.config}/worktree-setup/agent-signing-dirs.
+configure_agent_signing() {
+    local wt_root="$1"
+    local cfg_home="${XDG_CONFIG_HOME:-$HOME/.config}"
+    local dirs="$cfg_home/worktree-setup/agent-signing-dirs"
+    local include="$cfg_home/git/agent_signing.gitconfig"
+    [[ -f "$dirs" && -f "$include" ]] || return 0
+
+    local dir
+    while IFS= read -r dir || [[ -n "$dir" ]]; do
+        [[ -z "$dir" ]] && continue
+        [[ "$dir" == "~/"* ]] && dir="$HOME/${dir#"~/"}"
+        dir="${dir%/}"
+        [[ "$wt_root/" == "$dir/"* ]] || continue
+
+        if git config extensions.worktreeConfig true &&
+            git config --worktree include.path "$include"; then
+            echo "setup-worktree: agent signing configured ($include)"
+        else
+            echo "setup-worktree: failed to configure agent signing" >&2
+        fi
+        return 0
+    done < "$dirs"
+}
+
 main() {
     # post-checkout is called as: <prev HEAD> <new HEAD> <branch checkout flag>.
     # A null prev HEAD marks a freshly created worktree (or clone); an ordinary
@@ -201,6 +232,7 @@ main() {
 
     copy_declared_files "$main_wt" "$wt_root"
     run_setup_scripts "$main_wt" "$wt_root"
+    configure_agent_signing "$wt_root"
 
     return 0
 }

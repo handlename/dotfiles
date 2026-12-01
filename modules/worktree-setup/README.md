@@ -163,6 +163,25 @@ cd /path/to/existing/worktree
 ~/.local/share/worktree-setup/setup-worktree.sh
 ```
 
+## Agent signing
+
+Worktrees created under an AI agent directory (listed in the machine-local
+`${XDG_CONFIG_HOME:-$HOME/.config}/worktree-setup/agent-signing-dirs`; see
+[git](../git/README.md#agent-signing)) sign commits with the agent key instead
+of 1Password. A global `includeIf "gitdir:..."` cannot match them, because a
+linked worktree's git dir lives inside the main repository, so the script adds
+the include as per-worktree config:
+
+```sh
+git config extensions.worktreeConfig true
+git config --worktree include.path ~/.config/git/agent_signing.gitconfig
+```
+
+`extensions.worktreeConfig` is set in the repository's shared config; the
+include itself only affects that worktree. Like the other phases, this only
+happens when a worktree is created; for an existing worktree, run the script
+there by hand.
+
 ## Trust model
 
 Copying files is low-risk: a repository can only copy its own untracked files
