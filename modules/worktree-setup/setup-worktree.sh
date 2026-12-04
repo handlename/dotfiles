@@ -180,7 +180,7 @@ configure_agent_signing() {
     local cfg_home="${XDG_CONFIG_HOME:-$HOME/.config}"
     local dirs="$cfg_home/worktree-setup/agent-signing-dirs"
     local include="$cfg_home/git/agent_signing.gitconfig"
-    [[ -f "$dirs" && -f "$include" ]] || return 0
+    [[ -f "$dirs" && -f "$include" && -f "$cfg_home/git/agent_signing.pub" ]] || return 0
 
     local dir
     while IFS= read -r dir || [[ -n "$dir" ]]; do

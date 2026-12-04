@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -7,6 +8,11 @@
 let
   # SSH public key used both for signing and for local signature verification.
   signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINTVcp7Sd0Z99l0sQ6wIvaS4sq7an3AnpZ3ZOxZfxwWT";
+
+  # Agent signing (see README.md). The key and the agent directories are
+  # machine-specific and written by `agent-signing-setup`.
+  agentSigningPub = "${config.xdg.configHome}/git/agent_signing.pub";
+  agentSshSign = "${config.home.homeDirectory}/.local/bin/agent-ssh-sign";
 in
 {
   programs.git = {
@@ -173,4 +179,29 @@ in
   xdg.configFile."git/allowed_signers".text = ''
     nagata@handlena.me ${signingKey}
   '';
+
+  # Always talks to the Secretive agent, whatever SSH_AUTH_SOCK the caller has.
+  home.file.".local/bin/agent-ssh-sign" = lib.mkIf pkgs.stdenv.isDarwin {
+    executable = true;
+    text = ''
+      #!/bin/sh
+      export SSH_AUTH_SOCK="$HOME/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
+      exec /usr/bin/ssh-keygen "$@"
+    '';
+  };
+
+  # user.signingkey must be a path: git does not take an `ecdsa-...` string as a literal key.
+  xdg.configFile."git/agent_signing.gitconfig" = lib.mkIf pkgs.stdenv.isDarwin {
+    text = ''
+      [user]
+        signingkey = ${agentSigningPub}
+      [gpg "ssh"]
+        program = ${agentSshSign}
+    '';
+  };
+
+  home.file."bin/agent-signing-setup" = lib.mkIf pkgs.stdenv.isDarwin {
+    source = ./agent-signing-setup.sh;
+    executable = true;
+  };
 }
