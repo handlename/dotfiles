@@ -100,7 +100,8 @@ echo "Wrote $JJ_TOML"
 
 # 5. Optional: verify agent signatures locally
 if confirm "Add the key to an allowed signers file for local verification?"; then
-    email="$(git config --global user.email)" || die "git user.email is not set"
+    # Not --global: it ignores ~/.config/git/config when ~/.gitconfig exists. -C / skips repo-local config.
+    email="$(git -C / config user.email)" || die "git user.email is not set"
     { cat "$SIGNERS" 2>/dev/null; echo "$email $key"; } > "$SIGNERS_LOCAL"
     git config --file "$LOCAL" gpg.ssh.allowedSignersFile "$SIGNERS_LOCAL"
     echo "Wrote $SIGNERS_LOCAL"
