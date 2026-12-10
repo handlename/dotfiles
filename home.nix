@@ -26,7 +26,6 @@ with lib;
 
   imports = [
     ./modules/agent
-    ./modules/alacritty
     ./modules/emacs
     ./modules/fish
     ./modules/git
@@ -34,18 +33,13 @@ with lib;
     ./modules/jujutsu
     ./modules/hammerspoon
     ./modules/herdr-core
-    ./modules/hunk
     ./modules/karabiner-elements
     ./modules/lazygit
     ./modules/mise
     ./modules/nh
-    ./modules/nushell
-    ./modules/oh-my-posh
     ./modules/ssh
     ./modules/vim
     ./modules/worktree-setup
-    ./modules/yazi
-    ./modules/zellij
     ./modules/zed
     ./modules/zsh
   ];
@@ -99,7 +93,6 @@ with lib;
     jsonnet
     keychain
     kubectl # for fish `_tide_item_kubectl`
-    miller
     mitmproxy
     netcat
     nginx-language-server
@@ -114,13 +107,9 @@ with lib;
     pstree
     readline
     ripgrep
-    sleek
-    taplo
-    tig
     tree
     watch
     wget
-    yazi
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
