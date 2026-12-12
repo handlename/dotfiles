@@ -100,7 +100,6 @@
       "herdr-app"
       "karabiner-elements"
       "obsidian"
-      "secretive"
       "session-manager-plugin"
       "shottr"
       "slack"

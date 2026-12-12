@@ -11,7 +11,7 @@ let
 
   # Agent signing (see README.md). The key and the agent directories are
   # machine-specific and written by `agent-signing-setup`.
-  agentSigningPub = "${config.xdg.configHome}/git/agent_signing.pub";
+  agentSigningKey = "${config.xdg.configHome}/git/agent_signing";
   agentSshSign = "${config.home.homeDirectory}/.local/bin/agent-ssh-sign";
 in
 {
@@ -180,21 +180,20 @@ in
     nagata@handlena.me ${signingKey}
   '';
 
-  # Always talks to the Secretive agent, whatever SSH_AUTH_SOCK the caller has.
+  # Signs with the key file only: an inherited SSH_AUTH_SOCK (e.g. a locked 1Password agent) could block ssh-keygen.
   home.file.".local/bin/agent-ssh-sign" = lib.mkIf pkgs.stdenv.isDarwin {
     executable = true;
     text = ''
       #!/bin/sh
-      export SSH_AUTH_SOCK="$HOME/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
+      unset SSH_AUTH_SOCK
       exec /usr/bin/ssh-keygen "$@"
     '';
   };
 
-  # user.signingkey must be a path: git does not take an `ecdsa-...` string as a literal key.
   xdg.configFile."git/agent_signing.gitconfig" = lib.mkIf pkgs.stdenv.isDarwin {
     text = ''
       [user]
-        signingkey = ${agentSigningPub}
+        signingkey = ${agentSigningKey}
       [gpg "ssh"]
         program = ${agentSshSign}
     '';

@@ -3,16 +3,16 @@
 # agent-signing-setup
 #
 # Interactively writes the machine-specific files for agent signing (see
-# modules/git/README.md): the public key, the agent directories, the git and jj
+# modules/git/README.md): the key, the agent directories, the git and jj
 # settings that apply the key under them, and optionally an allowed signers
 # file and the key's registration on GitHub. Safe to run again: each run
 # rewrites the files from the answers given.
 
 set -euo pipefail
 
-SOCK="$HOME/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
 CFG="${XDG_CONFIG_HOME:-$HOME/.config}"
-PUB="$CFG/git/agent_signing.pub"
+KEY="$CFG/git/agent_signing"
+PUB="$KEY.pub"
 INCLUDE="$CFG/git/agent_signing.gitconfig"
 LOCAL="$CFG/git/config.local"
 DIRS="$CFG/worktree-setup/agent-signing-dirs"
@@ -37,27 +37,16 @@ expand() {
 
 [[ -x "$SIGN" && -f "$INCLUDE" ]] || die "$SIGN or $INCLUDE is missing; run make switch first"
 
-# 1. Public key
-[[ -S "$SOCK" ]] || die "Secretive agent socket not found; install and start Secretive"
-keys=()
-while IFS= read -r line; do
-    if [[ "$line" == ssh-* || "$line" == ecdsa-* ]]; then keys+=("$line"); fi
-done < <(SSH_AUTH_SOCK="$SOCK" ssh-add -L 2>/dev/null || true)
-((${#keys[@]} > 0)) || die "Secretive holds no key; create one (without authentication) in Secretive and run again"
-
-if ((${#keys[@]} == 1)); then
-    key="${keys[0]}"
-    echo "Key: $key"
+# 1. Key: a passphrase-less file, so signing works while the screen or 1Password is locked
+if [[ -f "$KEY" ]]; then
+    echo "Using existing key $KEY"
 else
-    echo "Keys in Secretive:"
-    for i in "${!keys[@]}"; do echo "  $((i + 1))) ${keys[$i]}"; done
-    read -r -p "Key to use [1-${#keys[@]}]: " n
-    [[ "$n" =~ ^[0-9]+$ ]] && ((n >= 1 && n <= ${#keys[@]})) || die "invalid choice: $n"
-    key="${keys[$((n - 1))]}"
+    mkdir -p "$(dirname "$KEY")"
+    rm -f "$PUB"
+    ssh-keygen -q -t ed25519 -N "" -C "agent-signing $(hostname -s)" -f "$KEY"
+    echo "Wrote $KEY and $PUB"
 fi
-mkdir -p "$(dirname "$PUB")"
-echo "$key" > "$PUB"
-echo "Wrote $PUB"
+key="$(cat "$PUB")"
 
 # 2. Agent directories
 default="~/.claude-worktrees"
@@ -93,7 +82,7 @@ mkdir -p "$(dirname "$JJ_TOML")"
     for dir in "${dirs[@]}"; do printf '%s"%s"' "$sep" "$(expand "$dir")"; sep=", "; done
     echo "]"
     echo "[--scope.signing]"
-    echo "key = \"$PUB\""
+    echo "key = \"$KEY\""
     echo "backends.ssh.program = \"$SIGN\""
 } > "$JJ_TOML"
 echo "Wrote $JJ_TOML"
@@ -113,9 +102,9 @@ if command -v gh >/dev/null && confirm "Register the key on GitHub as a Signing 
 fi
 
 # 7. Check
-if echo test | "$SIGN" -Y sign -n git -f "$PUB" 2>/dev/null | grep -q -- '-----BEGIN SSH SIGNATURE-----'; then
+if echo test | "$SIGN" -Y sign -n git -f "$KEY" 2>/dev/null | grep -q -- '-----BEGIN SSH SIGNATURE-----'; then
     echo "Signing works."
 else
-    die "signing test failed: echo test | $SIGN -Y sign -n git -f $PUB"
+    die "signing test failed: echo test | $SIGN -Y sign -n git -f $KEY"
 fi
 echo "Existing worktrees under the agent directories need ~/.local/share/worktree-setup/setup-worktree.sh run inside them."
