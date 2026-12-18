@@ -8,9 +8,8 @@
     enable = true;
     dotDir = config.home.homeDirectory;
 
-    profileExtra = ''
-      # Added by Obsidian
-      export PATH="$PATH:/Applications/Obsidian.app/Contents/MacOS"
+    envExtra = ''
+      path=("/Applications/Obsidian.app/Contents/MacOS" "$HOME/.local/bin" "$HOME/bin" $path)
     '';
 
     initContent = ''
