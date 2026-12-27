@@ -42,9 +42,25 @@ Other commands:
 
 ```sh
 make build/home  # Build Home Manager configuration without applying
+make check       # Evaluate Home Manager and nix-darwin configurations without building
 make update      # Update flake inputs
 make gc          # Run Nix garbage collection
 ```
+
+## Dependency updates
+
+[Dependabot](.github/dependabot.yml) checks the flake inputs and GitHub Actions every week and opens pull requests for versions that are at least 7 days old.
+CI evaluates the configurations on each pull request, but does not build them.
+
+1. Review the pull request with the `review-dependency-update` agent skill.
+2. Merge it.
+3. Pull the main branch and run `make switch`.
+
+Dependabot does not handle the following:
+
+- NixOS release upgrades (e.g. 26.05 to 26.11): Update the refs in `flake.nix`, the channel URLs in `Makefile`, and the `ignore` conditions in `.github/dependabot.yml` by hand.
+- tide: Kept at v5.
+- Software outside `flake.lock`, such as Homebrew casks, Mac App Store apps, tools installed by mise, agent skills, and Codespaces packages.
 
 ## Structure
 
