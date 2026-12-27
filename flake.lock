@@ -49,6 +49,56 @@
         "type": "github"
       }
     },
+    "fish-bd": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1646360749,
+        "narHash": "sha256-GeWjoakXa0t2TsMC/wpLEmsSVGhHFhBVK3v9eyQdzv0=",
+        "owner": "0rax",
+        "repo": "fish-bd",
+        "rev": "ab686e028bfe95fa561a4f4e57840e36902d4d7d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0rax",
+        "ref": "v1.3.3",
+        "repo": "fish-bd",
+        "type": "github"
+      }
+    },
+    "fish-nix-env": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1638213644,
+        "narHash": "sha256-RG/0rfhgq6aEKNZ0XwIqOaZ6K5S4+/Y5EEMnIdtfPhk=",
+        "owner": "lilyball",
+        "repo": "nix-env.fish",
+        "rev": "7b65bd228429e852c8fdfa07601159130a818cfa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lilyball",
+        "repo": "nix-env.fish",
+        "type": "github"
+      }
+    },
+    "fish-tide": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1688528765,
+        "narHash": "sha256-cCI1FDpvajt1vVPUd/WvsjX/6BJm6X1yFPjqohmo1rI=",
+        "owner": "IlanCosman",
+        "repo": "tide",
+        "rev": "51b0f37307c7bcfa38089c2eddaad0bbb2e20c64",
+        "type": "github"
+      },
+      "original": {
+        "owner": "IlanCosman",
+        "ref": "v5",
+        "repo": "tide",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -215,6 +265,9 @@
     "root": {
       "inputs": {
         "darwin": "darwin",
+        "fish-bd": "fish-bd",
+        "fish-nix-env": "fish-nix-env",
+        "fish-tide": "fish-tide",
         "home-manager": "home-manager",
         "hunk": "hunk",
         "mise-src": "mise-src",

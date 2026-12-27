@@ -1,5 +1,5 @@
 {
-  pkgs,
+  inputs,
   ...
 }:
 
@@ -9,30 +9,15 @@
     plugins = [
       {
         name = "nix-env";
-        src = pkgs.fetchFromGitHub {
-          owner = "lilyball";
-          repo = "nix-env.fish";
-          rev = "7b65bd228429e852c8fdfa07601159130a818cfa";
-          sha256 = "RG/0rfhgq6aEKNZ0XwIqOaZ6K5S4+/Y5EEMnIdtfPhk=";
-        };
+        src = inputs.fish-nix-env;
       }
       {
         name = "bd";
-        src = pkgs.fetchFromGitHub {
-          owner = "0rax";
-          repo = "fish-bd";
-          rev = "v1.3.3";
-          sha256 = "GeWjoakXa0t2TsMC/wpLEmsSVGhHFhBVK3v9eyQdzv0=";
-        };
+        src = inputs.fish-bd;
       }
       {
         name = "tide";
-        src = pkgs.fetchFromGitHub {
-          owner = "IlanCosman";
-          repo = "tide";
-          rev = "v5";
-          sha256 = "cCI1FDpvajt1vVPUd/WvsjX/6BJm6X1yFPjqohmo1rI=";
-        };
+        src = inputs.fish-tide;
       }
     ];
   };
