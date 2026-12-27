@@ -19,9 +19,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    hunk = {
-      url = "github:modem-dev/hunk";
-      inputs.nixpkgs.follows = "nixpkgs";
+    # fish plugins
+    fish-nix-env = {
+      url = "github:lilyball/nix-env.fish";
+      flake = false;
+    };
+    fish-bd = {
+      url = "github:0rax/fish-bd/v1.3.3";
+      flake = false;
+    };
+    fish-tide = {
+      url = "github:IlanCosman/tide/v5";
+      flake = false;
     };
   };
 

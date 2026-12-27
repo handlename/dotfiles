@@ -1,0 +1,33 @@
+version: 2
+updates:
+  - package-ecosystem: nix
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      # These must stay on the same NixOS release.
+      nixos-release:
+        patterns:
+          - nixpkgs
+          - home-manager
+          - darwin
+    ignore:
+      # Dependabot also bumps release branches (release-26.05 -> release-26.11).
+      # Upgrade the release by hand, then raise these bounds.
+      - dependency-name: nixpkgs
+        versions: [">= 26.06"]
+      - dependency-name: home-manager
+        versions: [">= 26.06"]
+      - dependency-name: darwin
+        versions: [">= 26.06"]
+      # Stay on v5.
+      - dependency-name: fish-tide
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

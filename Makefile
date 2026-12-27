@@ -22,6 +22,10 @@ install/nix-darwin:
 build/home:
 	$(NIX_CMD) run nixpkgs#home-manager -- build --flake .#$(PROFILE)
 
+check:
+	$(NIX_CMD) eval --raw .#homeConfigurations.$(PROFILE).activationPackage.drvPath
+	$(NIX_CMD) eval --raw .#darwinConfigurations.$(PROFILE).system.drvPath
+
 switch:
 	$(MAKE) switch/home
 	$(MAKE) switch/darwin
