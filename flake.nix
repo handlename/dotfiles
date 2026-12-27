@@ -5,7 +5,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/release-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     mise-src = {
-      url = "github:jdx/mise/v2026.6.1";
+      url = "github:jdx/mise/v2026.12.14";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -51,7 +51,10 @@
         inherit (unstable) gopls;
       };
       overlayMise = final: prev: {
-        mise = inputs.mise-src.packages.${system}.default;
+        # mise requires Rust 1.97 or newer, but the default of release-26.05 is 1.95.
+        mise = inputs.mise-src.packages.${system}.default.override {
+          rustPlatform = prev.rustPackages_1_98.rustPlatform;
+        };
       };
       pkgs = import nixpkgs {
         system = system;
