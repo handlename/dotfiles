@@ -51,7 +51,10 @@
         inherit (unstable) gopls;
       };
       overlayMise = final: prev: {
-        mise = inputs.mise-src.packages.${system}.default;
+        # mise requires Rust 1.97 or newer, but the default of release-26.05 is 1.95.
+        mise = inputs.mise-src.packages.${system}.default.override {
+          rustPlatform = prev.rustPackages_1_98.rustPlatform;
+        };
       };
       pkgs = import nixpkgs {
         system = system;
