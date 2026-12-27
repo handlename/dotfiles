@@ -5,7 +5,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/release-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     mise-src = {
-      url = "github:jdx/mise/v2026.6.1";
+      url = "github:jdx/mise/v2026.12.14";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
