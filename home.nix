@@ -97,10 +97,10 @@ with lib;
     netcat
     nginx-language-server
     nixd
-    nixfmt-rfc-style
+    nixfmt
     openssl
     patchutils # for filterdiff
-    pcre
+    pcre2
     pinact
     pkg-config
     pngquant

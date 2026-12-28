@@ -2,7 +2,7 @@
   description = "Darwin configuration";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/release-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/release-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     mise-src = {
       url = "github:jdx/mise/v2026.12.14";
@@ -10,12 +10,12 @@
     };
 
     darwin = {
-      url = "github:lnl7/nix-darwin/nix-darwin-26.05";
+      url = "github:lnl7/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -51,10 +51,7 @@
         inherit (unstable) gopls;
       };
       overlayMise = final: prev: {
-        # mise requires Rust 1.97 or newer, but the default of release-26.05 is 1.95.
-        mise = inputs.mise-src.packages.${system}.default.override {
-          rustPlatform = prev.rustPackages_1_98.rustPlatform;
-        };
+        mise = inputs.mise-src.packages.${system}.default;
       };
       pkgs = import nixpkgs {
         system = system;

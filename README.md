@@ -58,7 +58,7 @@ CI evaluates the configurations on each pull request, but does not build them.
 
 Dependabot does not handle the following:
 
-- NixOS release upgrades (e.g. 26.05 to 26.11): Update the refs in `flake.nix`, the channel URLs in `Makefile`, and the `ignore` conditions in `.github/dependabot.yml` by hand.
+- NixOS release upgrades (e.g. 26.11 to 27.05): Update the refs in `flake.nix`, the channel URLs in `Makefile`, and the `ignore` conditions in `.github/dependabot.yml` by hand.
 - tide: Kept at v5.
 - Software outside `flake.lock`, such as Homebrew casks, Mac App Store apps, tools installed by mise, agent skills, and Codespaces packages.
 

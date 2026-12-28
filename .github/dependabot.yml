@@ -14,14 +14,14 @@ updates:
           - home-manager
           - darwin
     ignore:
-      # Dependabot also bumps release branches (release-26.05 -> release-26.11).
+      # Dependabot also bumps release branches (release-26.11 -> release-27.05).
       # Upgrade the release by hand, then raise these bounds.
       - dependency-name: nixpkgs
-        versions: [">= 26.06"]
+        versions: [">= 26.12"]
       - dependency-name: home-manager
-        versions: [">= 26.06"]
+        versions: [">= 26.12"]
       - dependency-name: darwin
-        versions: [">= 26.06"]
+        versions: [">= 26.12"]
       # Stay on v5.
       - dependency-name: fish-tide
 
