@@ -139,7 +139,7 @@ in
 
     includes =
       (
-        if pkgs.stdenv.isDarwin then
+        if pkgs.stdenv.hostPlatform.isDarwin then
           [
             {
               contents = {
@@ -181,7 +181,7 @@ in
   '';
 
   # Signs with the key file only: an inherited SSH_AUTH_SOCK (e.g. a locked 1Password agent) could block ssh-keygen.
-  home.file.".local/bin/agent-ssh-sign" = lib.mkIf pkgs.stdenv.isDarwin {
+  home.file.".local/bin/agent-ssh-sign" = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     executable = true;
     text = ''
       #!/bin/sh
@@ -190,7 +190,7 @@ in
     '';
   };
 
-  xdg.configFile."git/agent_signing.gitconfig" = lib.mkIf pkgs.stdenv.isDarwin {
+  xdg.configFile."git/agent_signing.gitconfig" = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     text = ''
       [user]
         signingkey = ${agentSigningKey}
@@ -199,7 +199,7 @@ in
     '';
   };
 
-  home.file."bin/agent-signing-setup" = lib.mkIf pkgs.stdenv.isDarwin {
+  home.file."bin/agent-signing-setup" = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     source = ./agent-signing-setup.sh;
     executable = true;
   };
